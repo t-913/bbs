@@ -1,0 +1,69 @@
+{% extends './base.html' %} 
+
+{% block content %}
+
+<h1>Hello Django</h1>
+
+<p>{{ message }}</p>
+{% if searchForm %}
+
+<form action="{% url 'bbs:index' %}" method="get">
+
+  {% csrf_token %} 
+
+  <div class="form-group">
+
+    {{ searchForm }}
+
+    <input type="submit" class="btn btn-outline-primary" value="OK">
+
+    <a href="{% url 'bbs:index' %}" class="btn btn-outline-secondary">クリア</a>
+
+  </div>
+
+</form>
+
+{% endif %}
+
+<p>
+
+  <a href='{% url "bbs:new" %}'  class="btn btn-primary">新規作成</a>
+</p>
+
+<table class="table table-striped table-hover">
+
+  <tr>
+
+    <th>Content</th>
+
+    <th>User name</th>
+
+    <th>Button</th>
+
+  </tr>
+  
+<!---  {% for article in articles %}-->
+
+  <tr>
+
+    <td>{{ article.content }}</td>
+
+    <td>{{ article.user_name }}</td> 
+
+    <td>
+
+      <a href='{% url "bbs:detail" article.id %}' class="btn btn-outline-primary">詳細</a>
+
+      
+      <!-- <a href='{% url "bbs:delete" article.id %}' class="btn btn-outline-danger">削除</a> -->
+    </td>
+
+  </tr>
+
+
+  {% endfor %}
+
+</table>
+
+
+{% endblock %}

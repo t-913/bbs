@@ -1,0 +1,6 @@
+{% extends './base.html' %} 
+{% block content %}
+<h1>ユーザー名:{{ article.user_name }}</h1>
+    <p>{{ article.content }}</p>
+    <p><a href='{% url "bbs:index" %}' class="btn btn-outline-primary">一覧に戻る</a></p>
+{% endblock %}
